@@ -1,0 +1,2 @@
+722b422248fdd7ceba22398ab10cb96f7e9ebeef65e3273e170b1b10cd4d8482  SiraCoran-PC-Windows.zip
+acd4a7a6d483be38964ba9e8c0473f0e595dc55c19f2323566a4605e10f1c189  SiraCoran-Mac.dmg
