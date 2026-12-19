@@ -1,7 +1,7 @@
 name: Publier les versions PC et Mac
 
 # Les fichiers dépassent 100 Mo : ils sont rangés en morceaux dans .morceaux/,
-# recollés ici puis déposés dans la version v1.0.7.
+# recollés ici puis déposés dans la version écrite dans .morceaux/VERSION.
 on:
   push:
     paths: ['.morceaux/**', '.github/workflows/publier.yml']
@@ -25,7 +25,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view v1.0.7 >/dev/null 2>&1 || gh release create v1.0.7 --target "${{ github.sha }}" \
-            --title "Sîra & Coran 1.0.7 : versions PC et Mac gratuites" \
+          V=$(cat .morceaux/VERSION)
+          gh release view $V >/dev/null 2>&1 || gh release create $V --target "${{ github.sha }}" \
+            --title "Sîra & Coran ${V#v} : versions PC et Mac gratuites" \
             --notes "Windows 10 ou 11 : dézippez SiraCoran-PC-Windows.zip, puis lancez chronologie_revelation.exe. Mac : ouvrez SiraCoran-Mac.dmg et glissez Sîra & Coran dans Applications ; au premier lancement, si le Mac bloque l'application : Réglages Système, Confidentialité et sécurité, « Ouvrir quand même »."
-          gh release upload v1.0.7 sortie/SiraCoran-PC-Windows.zip sortie/SiraCoran-Mac.dmg --clobber
+          gh release upload $V sortie/SiraCoran-PC-Windows.zip sortie/SiraCoran-Mac.dmg --clobber
